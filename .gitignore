@@ -9,23 +9,16 @@ desktop.ini
 *.swp
 *~
 
-# Claude Code local settings
-.claude/
+# Claude Code local settings (CLAUDE.md stays tracked)
+.claude/settings.local.json
 
-# Dependencies and build output (if a toolchain is added later)
+# Dependencies (in case a toolchain is added later)
 node_modules/
-dist/
-build/
-.cache/
 
 # Logs
 *.log
-npm-debug.log*
 
 # Environment / secrets
 .env
 .env.*
 !.env.example
-
-# Test coverage
-coverage/
