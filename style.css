@@ -61,3 +61,13 @@ li .delete { padding: 4px 10px; background: #e5484d; font-size: .85rem; }
 li .delete:hover { background: #c93a3f; }
 
 .empty { text-align: center; color: #999; }
+
+#clear-completed {
+  display: block;
+  margin: 16px auto 0;
+  background: transparent;
+  color: #e5484d;
+  border: 1px solid #e5484d;
+}
+#clear-completed[hidden] { display: none; }
+#clear-completed:hover { background: #e5484d; color: #fff; }

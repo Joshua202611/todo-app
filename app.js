@@ -4,6 +4,7 @@ const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
 const empty = document.getElementById("empty");
+const clearBtn = document.getElementById("clear-completed");
 
 let tasks = load();
 
@@ -23,6 +24,9 @@ function save() {
 function render() {
   list.innerHTML = "";
   empty.hidden = tasks.length > 0;
+  const doneCount = tasks.filter((t) => t.done).length;
+  clearBtn.hidden = doneCount === 0;
+  clearBtn.textContent = `清除已完成 (${doneCount})`;
 
   tasks.forEach((task) => {
     const li = document.createElement("li");
@@ -53,6 +57,12 @@ function render() {
     list.appendChild(li);
   });
 }
+
+clearBtn.addEventListener("click", () => {
+  tasks = tasks.filter((t) => !t.done);
+  save();
+  render();
+});
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
